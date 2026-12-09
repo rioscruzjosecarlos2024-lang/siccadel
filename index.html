@@ -1,62 +1,836 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SICCADEL | Plataforma Oficial</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SICCADEL | Ecosistema de Accesibilidad y Cultura Sorda (LSM)</title>
   <style>
-    :root { --navy: #0f2537; --teal: #1d7874; --gold: #d99b26; --bg: #f4f7f9; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: #1e293b; display: flex; flex-direction: column; min-height: 100vh; }
-    header { background: var(--navy); color: #fff; padding: 2.5rem 1.5rem; text-align: center; border-bottom: 5px solid var(--gold); }
-    .badge { display: inline-block; background: var(--teal); padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.8rem; letter-spacing: 0.5px; }
-    h1 { font-size: 2.2rem; letter-spacing: 1px; margin-bottom: 0.5rem; }
-    header p { max-width: 720px; margin: 0 auto; color: #cbd5e1; font-size: 1rem; line-height: 1.5; }
-    main { max-width: 960px; margin: 2.5rem auto; padding: 0 1.5rem; flex: 1; }
-    .notice { background: #fff; border-left: 5px solid var(--teal); padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 2rem; }
-    .notice h2 { color: var(--navy); font-size: 1.25rem; margin-bottom: 0.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; }
-    .card { background: #fff; padding: 1.4rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.04); border-top: 4px solid var(--navy); }
-    .card h3 { color: var(--teal); margin-bottom: 0.5rem; font-size: 1.1rem; }
-    .card p { font-size: 0.92rem; line-height: 1.5; color: #475569; }
-    footer { text-align: center; padding: 1.5rem; background: var(--navy); color: #94a3b8; font-size: 0.85rem; }
+    :root {
+      --bg-deep: #0A0E17;
+      --bg-card: #111827;
+      --bg-glass: rgba(17, 24, 39, 0.78);
+      --border: rgba(255, 255, 255, 0.09);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --emerald: #10B981;
+      --neon-blue: #00E5FF;
+      --crimson: #F43F5E;
+      --purple: #A855F7;
+      --gold: #F59E0B;
+      --ods3: #4C9F38;
+      --ods4: #C5192D;
+      --ods10: #DD1367;
+      --ods16: #00689D;
+      --ods17: #19486A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Fondo dinámico sutil */
+    .bg-glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(0, 229, 255, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 25%, rgba(168, 85, 247, 0.08), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.07), transparent 45%);
+    }
+
+    /* Barra de navegación fija */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(10, 14, 23, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-weight: 800; font-size: 1.25rem; letter-spacing: 1px;
+      color: #fff; text-decoration: none;
+    }
+    .nav-brand span {
+      background: linear-gradient(90deg, var(--neon-blue), var(--emerald));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 1.3rem; list-style: none; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--neon-blue); }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border); color: #fff; padding: 0.4rem 0.7rem; border-radius: 8px; cursor: pointer; }
+
+    /* Contenedores generales */
+    section { padding: 5rem 6%; max-width: 1280px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--neon-blue); background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.25); padding: 0.3rem 0.85rem; border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    h2.section-title { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 1rem; line-height: 1.2; }
+    p.section-lead { color: var(--text-muted); max-width: 820px; font-size: 1.05rem; margin-bottom: 2.5rem; }
+
+    /* Hero Section */
+    .hero {
+      min-height: 88vh; display: flex; flex-direction: column; justify-content: center;
+      padding-top: 3rem; padding-bottom: 4rem;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald); padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.1rem); font-weight: 900; line-height: 1.1; margin-bottom: 1rem;
+      background: linear-gradient(135deg, #FFFFFF 30%, var(--neon-blue) 75%, var(--emerald) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-acronym {
+      font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: #E2E8F0; font-weight: 500;
+      max-width: 880px; margin-bottom: 1.3rem;
+    }
+    .hero-desc { color: var(--text-muted); max-width: 780px; font-size: 1.03rem; margin-bottom: 2.2rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+    .btn {
+      padding: 0.85rem 1.6rem; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-blue), var(--emerald)); color: #05080F;
+      box-shadow: 0 8px 25px rgba(0, 229, 255, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 229, 255, 0.4); }
+    .btn-outline {
+      background: rgba(255,255,255,0.04); color: #fff; border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--neon-blue); transform: translateY(-3px); }
+
+    /* Contadores KPI */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem;
+    }
+    .kpi-card {
+      background: var(--bg-glass); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.4rem; transition: border-color 0.3s, transform 0.3s;
+    }
+    .kpi-card:hover { border-color: var(--neon-blue); transform: translateY(-4px); }
+    .kpi-num { font-size: 2rem; font-weight: 800; color: var(--neon-blue); display: block; }
+    .kpi-label { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+    /* Pestañas interactivas (Historia y Lingüística) */
+    .tabs-bar { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .tab-btn {
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 0.75rem 1.3rem; border-radius: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.25s; font-size: 0.92rem;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: rgba(0, 229, 255, 0.14); color: #fff; border-color: var(--neon-blue);
+    }
+    .tab-panel { display: none; animation: fadeIn 0.45s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Línea del tiempo */
+    .timeline { position: relative; padding-left: 2rem; border-left: 2px solid rgba(0, 229, 255, 0.3); display: grid; gap: 1.5rem; }
+    .tl-item {
+      position: relative; background: var(--bg-glass); border: 1px solid var(--border);
+      padding: 1.4rem 1.6rem; border-radius: 14px; transition: transform 0.25s, border-color 0.25s;
+    }
+    .tl-item:hover { transform: translateX(6px); border-color: var(--emerald); }
+    .tl-item::before {
+      content: ''; position: absolute; left: -2.45rem; top: 1.6rem; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--neon-blue); box-shadow: 0 0 12px var(--neon-blue);
+    }
+    .tl-year { font-size: 0.82rem; font-weight: 800; color: var(--emerald); text-transform: uppercase; letter-spacing: 1px; }
+    .tl-item h3 { font-size: 1.15rem; margin: 0.25rem 0 0.5rem; color: #fff; }
+    .tl-item p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Grid de lingüística y cultura */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.3rem; }
+    .info-card {
+      background: var(--bg-glass); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.6rem; transition: transform 0.3s, border-color 0.3s;
+    }
+    .info-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.22); }
+    .info-card h3 { font-size: 1.15rem; margin-bottom: 0.65rem; color: #fff; display: flex; align-items: center; gap: 0.5rem; }
+    .info-card p, .info-card li { color: var(--text-muted); font-size: 0.94rem; }
+    .info-card ul { padding-left: 1.2rem; display: grid; gap: 0.45rem; margin-top: 0.5rem; }
+
+    /* Tarjetas Flip Mitos vs Realidades */
+    .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 1.3rem; margin-top: 1.5rem; }
+    .flip-card { height: 225px; perspective: 1000px; cursor: pointer; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%; transition: transform 0.65s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner, .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px;
+      padding: 1.5rem; display: flex; flex-direction: column; justify-content: center;
+      border: 1px solid var(--border);
+    }
+    .flip-front { background: linear-gradient(145deg, #131B2E, #0D1322); }
+    .flip-front span { color: var(--crimson); font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .flip-front h4 { font-size: 1.08rem; color: #fff; }
+    .flip-front small { color: var(--text-muted); margin-top: 0.9rem; font-size: 0.8rem; }
+    .flip-back {
+      background: linear-gradient(145deg, #0D2622, #0F172A); border-color: var(--emerald);
+      transform: rotateY(180deg);
+    }
+    .flip-back span { color: var(--emerald); font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 0.4rem; }
+    .flip-back p { font-size: 0.9rem; color: #E2E8F0; line-height: 1.5; }
+
+    /* Módulos SICCADEL con colores exactos de la App */
+    .mod-card {
+      background: var(--bg-glass); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1.8rem; position: relative; overflow: hidden; transition: transform 0.3s;
+    }
+    .mod-card:hover { transform: translateY(-6px); }
+    .mod-card::top { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .mod-difusion { border-top: 4px solid var(--emerald); }
+    .mod-comunicacion { border-top: 4px solid var(--neon-blue); }
+    .mod-emergencia { border-top: 4px solid var(--crimson); }
+    .mod-red { border-top: 4px solid var(--purple); }
+    .mod-badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 0.25rem 0.7rem;
+      border-radius: 6px; margin-bottom: 0.8rem; text-transform: uppercase;
+    }
+
+    /* Carrusel de Interfaces de la App */
+    .carousel-wrapper {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem; margin-top: 2rem;
+    }
+    .carousel-track {
+      display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-bottom: 1rem; scrollbar-width: thin; scrollbar-color: var(--neon-blue) var(--bg-deep);
+    }
+    .screen-slide {
+      flex: 0 0 280px; scroll-snap-align: start; background: #070A12;
+      border: 1px solid var(--border); border-radius: 18px; padding: 1rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .phone-frame {
+      width: 100%; height: 420px; border-radius: 14px; overflow: hidden;
+      background: linear-gradient(160deg, #111827, #0A0E17);
+      border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem; position: relative;
+    }
+    .phone-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .img-fallback {
+      padding: 1.2rem; color: var(--text-muted); font-size: 0.85rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    }
+    .carousel-controls { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; }
+    .c-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #fff;
+      width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+      transition: background 0.2s;
+    }
+    .c-btn:hover { background: var(--neon-blue); color: #000; }
+
+    /* ODS Grid */
+    .ods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1.2rem; }
+    .ods-card {
+      border-radius: 16px; padding: 1.5rem; color: #fff; position: relative; overflow: hidden;
+      transition: transform 0.3s; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .ods-card:hover { transform: translateY(-6px); }
+    .ods-num { font-size: 2.2rem; font-weight: 900; opacity: 0.9; line-height: 1; }
+    .ods-card h3 { font-size: 1.05rem; margin: 0.5rem 0; }
+    .ods-card p { font-size: 0.88rem; opacity: 0.92; line-height: 1.45; }
+
+    /* Referencias y Enlaces */
+    .ref-list { display: grid; gap: 0.9rem; }
+    .ref-item {
+      background: var(--bg-glass); border: 1px solid var(--border); padding: 1.1rem 1.4rem;
+      border-radius: 12px; font-size: 0.92rem; color: #CBD5E1;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .ref-link {
+      color: var(--neon-blue); text-decoration: none; font-weight: 600; font-size: 0.84rem;
+      border: 1px solid rgba(0, 229, 255, 0.3); padding: 0.35rem 0.8rem; border-radius: 8px;
+      white-space: nowrap;
+    }
+    .ref-link:hover { background: var(--neon-blue); color: #05080F; }
+
+    /* Animación Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Footer */
+    footer {
+      background: #060910; border-top: 1px solid var(--border);
+      padding: 3.5rem 6% 2rem; margin-top: 4rem;
+    }
+    .footer-grid {
+      max-width: 1280px; margin: 0 auto; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;
+      padding-bottom: 2rem; border-bottom: 1px solid var(--border);
+    }
+    .footer-bottom {
+      max-width: 1280px; margin: 1.5rem auto 0; display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; color: var(--text-muted); font-size: 0.88rem;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; right: 5%; background: #0F172A; padding: 1.2rem; border-radius: 12px; border: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <span class="badge">FOLIO: 27-AS633 · XXIX CNPyPE 2027</span>
+  <div class="bg-glow"></div>
+
+  <!-- Navegación -->
+  <nav>
+    <a href="#inicio" class="nav-brand">🤟 <span>SICCADEL</span></a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰ Menú</button>
+    <ul class="nav-links">
+      <li><a href="#historia">Historia LSM</a></li>
+      <li><a href="#linguistica">Lingüística</a></li>
+      <li><a href="#cultura">Cultura Sorda</a></li>
+      <li><a href="#ecosistema">Ecosistema</a></li>
+      <li><a href="#interfaces">Interfaces</a></li>
+      <li><a href="#ods">ODS y Marco Legal</a></li>
+      <li><a href="#fuentes">Fuentes</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="inicio" class="hero">
+    <div class="hero-pill">● Tecnología Asistiva, Dignidad Lingüística y Diseño Anti-Audista</div>
     <h1>SICCADEL</h1>
-    <p>Sistema Inteligente de Comunicación, Cooperación, Autonomía, Diplomacia Cultural y Emergencia para la Lengua de Señas Mexicana</p>
-  </header>
-
-  <main>
-    <div class="notice">
-      <h2>Portal Web Oficial del Ecosistema</h2>
-      <p>Bienvenido al portal de demostración y despliegue de <strong>SICCADEL</strong>. Actualmente estamos integrando la versión web interactiva completa y la documentación técnica de acceso público.</p>
+    <p class="hero-acronym">
+      Sistema Inteligente de Comunicación, Cooperación, Autonomía, Diplomacia Cultural y Emergencia para la Lengua de Señas Mexicana
+    </p>
+    <p class="hero-desc">
+      La comunicación es el puente que permite a toda persona pertenecer, decidir y resguardar su integridad. Frente a entornos diseñados exclusivamente alrededor del sonido y aplicaciones aisladas que reducen la Lengua de Señas Mexicana (LSM) a glosarios estáticos, SICCADEL articula un ecosistema multiplataforma construido junto con hablantes nativos para garantizar autonomía cotidiana, sensibilización cultural sin apropiación lingüística y seguridad ante emergencias.
+    </p>
+    <div class="hero-btns">
+      <a href="#historia" class="btn btn-primary">Explorar Historia y Cultura LSM ↓</a>
+      <a href="#ecosistema" class="btn btn-outline">Conocer los 4 Módulos</a>
+      <a href="https://rioscruzjosecarlos2024-lang.github.io/siccadel-docs/" target="_blank" class="btn btn-outline">Repositorio Documental ↗</a>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>1. Difusión Cultural</h3>
-        <p>Espacio de sensibilización anti-audista sobre la historia e identidad de la comunidad Sorda, respetando la autoría nativa de la LSM.</p>
+    <div class="kpi-grid reveal">
+      <div class="kpi-card">
+        <span class="kpi-num">1.35 M</span>
+        <span class="kpi-label">Personas con discapacidad auditiva en México; 33,480 en Tamaulipas (INEGI, 2023).</span>
       </div>
-      <div class="card">
-        <h3>2. Comunicación</h3>
-        <p>Tarjetas visuales categorizadas para trámites, salud y movilidad cotidiana, con arquitectura preparada para traducción gestual asistida.</p>
+      <div class="kpi-card">
+        <span class="kpi-num" style="color: var(--emerald);">82.7%</span>
+        <span class="kpi-label">De la población encuestada reportó barreras reales al comunicarse con personas Sordas.</span>
       </div>
-      <div class="card">
-        <h3>3. Emergencia QR</h3>
-        <p>Resguardo de perfil médico crítico portable mediante código QR único para atención rápida en situaciones de urgencia.</p>
+      <div class="kpi-card">
+        <span class="kpi-num" style="color: var(--purple);">91.67%</span>
+        <span class="kpi-label">Precisión en validación del modelo neuronal LSTM local (1,560 coordenadas clave/frame).</span>
       </div>
-      <div class="card">
-        <h3>4. Red de Apoyo</h3>
-        <p>Vinculación comunitaria y directorio de acompañamiento para fortalecer la autonomía y seguridad de las personas Sordas.</p>
+      <div class="kpi-card">
+        <span class="kpi-num" style="color: var(--gold);">100%</span>
+        <span class="kpi-label">Gratuito para la comunidad Sorda y sus familias, con operación offline esencial.</span>
       </div>
     </div>
-  </main>
+  </section>
 
+  <!-- HISTORIA DE LA LSM Y LENGUAS DE SEÑAS -->
+  <section id="historia" class="reveal">
+    <span class="section-tag">Memoria Histórica y Patrimonio Lingüístico</span>
+    <h2 class="section-title">Historia de la Lengua de Señas Mexicana y del Movimiento Sordo</h2>
+    <p class="section-lead">
+      La Lengua de Señas Mexicana (LSM) no es una invención reciente ni una traducción manual del español: es una lengua natural con más de siglo y medio de historia documentada en México y raíces profundas en la resistencia cultural de la comunidad Sorda.
+    </p>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="switchTab(event, 'tab-mx')">🇲🇽 Historia en México (1867 – Actualidad)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-world')">🌍 Panorama Mundial y Lingüístico</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-diversidad')">🌿 Otras Lenguas de Señas en México</button>
+    </div>
+
+    <!-- Pestaña México -->
+    <div id="tab-mx" class="tab-panel active">
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-year">Época Prehispánica y Virreinal</span>
+          <h3>Primeros registros de comunicación visual-gestual en Mesoamérica</h3>
+          <p>Crónicas históricas documentan que las civilizaciones mesoamericanas ya empleaban sistemas gestuales estructurados para el comercio interlingüístico y la interacción comunitaria con personas Sordas, integrándolas en oficios artesanales y agrícolas.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">28 de Noviembre de 1867</span>
+          <h3>Fundación de la Escuela Nacional de Sordomudos (ENS)</h3>
+          <p>Por decreto del presidente Benito Juárez y bajo el impulso del educador Sordo franco-brasileño <strong>Eduardo Huet</strong> (formado en el Instituto Nacional de Jóvenes Sordos de París), nace en la Ciudad de México la primera escuela pública para personas Sordas. La fusión entre la antigua Lengua de Señas Francesa (LSF) traída por Huet y las señas locales mexicanas dio origen a la <strong>LSM moderna</strong>. Cada 28 de noviembre se conmemora en México el Día Nacional del Sordo.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">1880 – Siglo XX</span>
+          <h3>El Congreso de Milán y la resistencia frente al oralismo forzado</h3>
+          <p>En 1880, el Congreso Internacional de Educadores de Sordos en Milán prohibió el uso de las lenguas de señas en las aulas, imponiendo el "oralismo puro". Aunque en México la Escuela Nacional de Sordomudos fue clausurada décadas después, la comunidad Sorda preservó y transmitió la LSM de generación en generación a través de asociaciones civiles, clubes deportivos y encuentros comunitarios.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">10 de Junio de 2005 / 2011 – 2024</span>
+          <h3>Reconocimiento oficial como Lengua Nacional</h3>
+          <p>Tras décadas de movilización de líderes y asociaciones Sordas, México reconoció jurídicamente a la LSM. Actualmente, el <strong>Artículo 14 de la Ley General para la Inclusión de las Personas con Discapacidad (LGIPD)</strong> establece que la Lengua de Señas Mexicana es oficialmente una <strong>lengua nacional</strong> y forma parte del patrimonio lingüístico con que cuenta la nación mexicana, al igual que el español y las lenguas indígenas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pestaña Mundo -->
+    <div id="tab-world" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-year">Siglo V a.C. – Renacimiento</span>
+          <h3>De la filosofía clásica a los primeros alfabetos manuales</h3>
+          <p>En el diálogo <em>Crátilo</em> de Platón, Sócrates ya reflexionaba sobre la expresión natural mediante gestos de quienes no oyen. En el siglo XVI en España, el monje benedictino <strong>Pedro Ponce de León</strong> documentó métodos de instrucción visual, seguidos por <strong>Juan Pablo Bonet</strong> (1620), quien publicó el primer tratado moderno con alfabeto dactilológico.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">1760 – París, Francia</span>
+          <h3>El Abad Charles-Michel de l'Épée y la educación pública</h3>
+          <p>L'Épée fundó la primera escuela gratuita para Sordos en París tras observar a dos hermanas Sordas comunicarse con señas naturales, sistematizando un modelo educativo visual que influiría directamente en América a través de Laurent Clerc (en EE. UU.) y Eduardo Huet (en Brasil y México).</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">1864 – Washington, D.C.</span>
+          <h3>Fundación de la Universidad Gallaudet</h3>
+          <p>Establecida mediante carta firmada por Abraham Lincoln, se convirtió en la primera y única universidad del mundo diseñada específicamente para personas Sordas y con hipoacusia, epicentro histórico de los derechos civiles Sordos (como el movimiento <em>Deaf President Now</em> de 1988).</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">1960 – Revolución Lingüística</span>
+          <h3>William Stokoe demuestra que las lenguas de señas son lenguas plenas</h3>
+          <p>En su obra <em>Sign Language Structure</em>, el lingüista William Stokoe probó científicamente que las señas no son mímica ni pantomima, sino unidades lingüísticas articuladas con fonología (querología), morfología y sintaxis propias, equiparables a cualquier lengua oral.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pestaña Diversidad en México -->
+    <div id="tab-diversidad" class="tab-panel">
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>🗣️ Variación Dialectal Regional de la LSM</h3>
+          <p>Al igual que el español hablado varía entre el norte, centro y sur del país, la LSM presenta variantes léxicas regionales (por ejemplo, entre Tampico/Tamaulipas, Ciudad de México, Monterrey o Guadalajara). Estas diferencias enriquecen la lengua y exigen que cualquier sistema tecnológico sea entrenado y validado con hablantes locales.</p>
+        </div>
+        <div class="info-card">
+          <h3>🌽 Lengua de Señas Maya Yucateca (LSMY)</h3>
+          <p>En comunidades indígenas de la península de Yucatán (como Chicán, Nohkop y Cepeda Peraza) coexiste la <strong>LSMY</strong>, una lengua de señas indígena emergente compartida tanto por habitantes Sordos como oyentes de la comunidad, independiente de la LSM urbana y de enorme valor antropológico.</p>
+        </div>
+        <div class="info-card">
+          <h3>🏔️ Lenguas de Señas Comunitarias</h3>
+          <p>Investigaciones sociolingüísticas en México han documentado también sistemas señantes rurales como la Lengua de Señas de San Juan Quiahije (Chatino, Oaxaca) y Albarradas, demostrando la diversidad visual-gestual del país.</p>
+        </div>
+        <div class="info-card">
+          <h3>⚖️ Importancia de la No Apropiación</h3>
+          <p>Debido a que las lenguas de señas son patrimonio vivo de sus comunidades, la enseñanza formal de la LSM corresponde legítimamente a docentes Sordos nativos e intérpretes certificados, nunca a aplicaciones automatizadas sin respaldo comunitario.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINGÜÍSTICA Y ESTRUCTURA DE LA LSM -->
+  <section id="linguistica" class="reveal">
+    <span class="section-tag">Estructura Científica de la Lengua</span>
+    <h2 class="section-title">¿Cómo funciona lingüísticamente la LSM?</h2>
+    <p class="section-lead">
+      La Lengua de Señas Mexicana posee una gramática visoespacial tridimensional completamente independiente del español. Comprender su estructura permite diseñar software verdaderamente accesible y libre de sesgos.
+    </p>
+
+    <div class="grid-3">
+      <div class="info-card">
+        <h3>✋ 1. Configuración Manual (Queirema)</h3>
+        <p>La forma específica que adopta la mano (puño cerrado, dedos extendidos, índice y pulgar unidos, letra del alfabeto dactilológico, etc.) al iniciar o ejecutar una seña.</p>
+      </div>
+      <div class="info-card">
+        <h3>📍 2. Ubicación (Toponema)</h3>
+        <p>El lugar exacto del cuerpo o del espacio señante frente al torso donde se articula la seña (frente, mejilla, pecho, espacio neutro). Cambiar la ubicación cambia por completo el significado.</p>
+      </div>
+      <div class="info-card">
+        <h3>🔄 3. Movimiento (Kinema)</h3>
+        <p>La trayectoria, dirección, velocidad y repetición de las manos (recto, circular, oscilante, ascendente), elemento clave que SICCADEL captura mediante secuencias temporales de 30 fotogramas.</p>
+      </div>
+      <div class="info-card">
+        <h3>🧭 4. Orientación de la Palma</h3>
+        <p>Hacia dónde apunta la palma de la mano y los dedos (hacia el interlocutor, hacia el propio cuerpo, hacia arriba o abajo), determinante para distinguir pares mínimos.</p>
+      </div>
+      <div class="info-card">
+        <h3>😮 5. Rasgos No Manuales (RNM)</h3>
+        <p>La expresión facial (cejas, ojos, movimiento bucal e inclinación de cabeza/hombros) cumple funciones gramaticales obligatorias: marca preguntas, negaciones, intensidad y adverbios.</p>
+      </div>
+      <div class="info-card">
+        <h3>🧩 Sintaxis Espacial y Orden SOV</h3>
+        <p>Mientras el español sigue generalmente un orden Sujeto–Verbo–Objeto (SVO), la LSM suele estructurarse en orden <strong>Tiempo + Lugar + Sujeto + Objeto + Verbo (SOV)</strong>, utilizando clasificadores y referentes espaciales simultáneos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CULTURA SORDA Y ANTI-AUDISMO -->
+  <section id="cultura" class="reveal">
+    <span class="section-tag">Enfoque Socio-Antropológico</span>
+    <h2 class="section-title">Cultura Sorda, Identidad y Crítica al Audismo</h2>
+    <p class="section-lead">
+      Sustentado en los Estudios Sordos (Ladd, 2003; Bauman, 2004), SICCADEL abandona la mirada médica que ve a la persona Sorda como alguien "incompleto", para reconocerla como integrante de una minoría lingüística y cultural con historia, valores y orgullo propios.
+    </p>
+
+    <div class="grid-2" style="margin-bottom: 2.5rem;">
+      <div class="info-card" style="border-left: 4px solid var(--neon-blue);">
+        <h3>✍️ ¿Por qué "Sordo" con S mayúscula?</h3>
+        <p>En la literatura internacional (Woodward, 1972; Ladd, 2003), se utiliza <strong>"sordo"</strong> (minúscula) para referirse únicamente a la condición audiológica de pérdida auditiva, mientras que <strong>"Sordo"</strong> (mayúscula) designa a quienes se identifican culturalmente con la comunidad Sorda, utilizan la Lengua de Señas como lengua primaria y comparten valores visuales y comunitarios.</p>
+      </div>
+      <div class="info-card" style="border-left: 4px solid var(--crimson);">
+        <h3>🚫 ¿Qué es el Audismo (Bauman, 2004)?</h3>
+        <p>El <strong>audismo</strong> es la noción discriminatoria —individual, institucional o tecnológica— de que una persona es superior por tener la capacidad de oír o hablar, o de que la vida de una persona Sorda es trágica si no se "oraliza". En tecnología, el audismo ocurre cuando se crean apps sin consultar a hablantes nativos o cuando se asume que todos los Sordos leen español fluido.</p>
+      </div>
+      <div class="info-card" style="border-left: 4px solid var(--emerald);">
+        <h3>🤝 Etiqueta y Comunicación Respetuosa</h3>
+        <ul>
+          <li>Mantén siempre el contacto visual directo; desviar la mirada interrumpe la conversación.</li>
+          <li>Para llamar su atención, toca suavemente su hombro o haz una señal visual en su campo de visión (nunca lances objetos ni grites).</li>
+          <li>Habla de frente, con iluminación clara y sin cubrirte la boca; usa recursos visuales si no sabes LSM.</li>
+        </ul>
+      </div>
+      <div class="info-card" style="border-left: 4px solid var(--purple);">
+        <h3>🛡️ Compromiso Ético de SICCADEL</h3>
+        <p>A diferencia de aplicaciones comerciales que lucran enseñando señas incorrectas, nuestro módulo de <strong>Difusión Cultural</strong> sensibiliza al entorno oyente (bajo el modelo AEIOU de Burns et al., 2003) sobre el respeto y la historia de la comunidad, dejando la enseñanza formal de la LSM en manos de hablantes nativos e intérpretes certificados.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 1.35rem; margin-bottom: 0.4rem;">Mitos vs. Realidades sobre la Comunidad Sorda (Pasa el cursor o toca cada tarjeta)</h3>
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span>MITO #1</span>
+            <h4>"La lengua de señas es universal en todo el mundo"</h4>
+            <small>Toca para ver la realidad ↻</small>
+          </div>
+          <div class="flip-back">
+            <span>REALIDAD</span>
+            <p>Existen más de 300 lenguas de señas distintas en el mundo (LSM en México, ASL en EE. UU., LSE en España, etc.), cada una con su propia gramática, historia y cultura.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span>MITO #2</span>
+            <h4>"Es correcto llamarlos 'sordomudos'"</h4>
+            <small>Toca para ver la realidad ↻</small>
+          </div>
+          <div class="flip-back">
+            <span>REALIDAD</span>
+            <p>Es un término incorrecto y peyorativo. Las personas Sordas tienen sus cuerdas vocales intactas y poseen una lengua propia; el término correcto es <strong>persona Sorda</strong> o <strong>persona con discapacidad auditiva</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span>MITO #3</span>
+            <h4>"Todas las personas Sordas saben leer los labios y leer español"</h4>
+            <small>Toca para ver la realidad ↻</small>
+          </div>
+          <div class="flip-back">
+            <span>REALIDAD</span>
+            <p>Solo alrededor del 30% de los sonidos del español son visibles en los labios. Además, para muchos Sordos nativos el español escrito es su segunda lengua, por lo que las tarjetas visuales son vitales.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span>MITO #4</span>
+            <h4>"La LSM es solo deletrear palabras del español con las manos"</h4>
+            <small>Toca para ver la realidad ↻</small>
+          </div>
+          <div class="flip-back">
+            <span>REALIDAD</span>
+            <p>El alfabeto dactilológico solo se usa para nombres propios o préstamos sin seña. La LSM tiene miles de señas conceptuales propias, clasificadores y gramática visoespacial autónoma.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECOSISTEMA SICCADEL (4 MÓDULOS + ARQUITECTURA) -->
+  <section id="ecosistema" class="reveal">
+    <span class="section-tag">Arquitectura Tecnológica</span>
+    <h2 class="section-title">El Ecosistema Modular SICCADEL</h2>
+    <p class="section-lead">
+      Desarrollado en <strong>Flutter (Dart)</strong> y <strong>Supabase (PostgreSQL)</strong> con persistencia local <em>offline</em>, SICCADEL integra cuatro ejes funcionales diseñados junto con líderes Sordos y docentes de LSM vinculados al DIF y CREE de Tampico, Tamaulipas.
+    </p>
+
+    <div class="grid-2">
+      <div class="mod-card mod-difusion">
+        <span class="mod-badge" style="background: rgba(16,185,129,0.15); color: var(--emerald);">Módulo 01 · Difusión Cultural</span>
+        <h3>Sensibilización Anti-Audista e Historia Viva</h3>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">
+          Biblioteca interactiva diseñada bajo el modelo <strong>AEIOU</strong> (Advertir, Emocionar, Interesar, Opinar y Comprender) que acerca a la población oyente, estudiantes y servidores públicos a la historia y etiqueta Sorda sin apropiarse de la enseñanza formal de la LSM.
+        </p>
+      </div>
+
+      <div class="mod-card mod-comunicacion">
+        <span class="mod-badge" style="background: rgba(0,229,255,0.15); color: var(--neon-blue);">Módulo 02 · Comunicación Inmediata</span>
+        <h3>Tarjetas Visuales Offline + Visión Artificial LSM</h3>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">
+          Tarjetas visuales categorizadas para salud, transporte y trámites que operan sin internet. Complementado por una red neuronal en cascada (<strong>MediaPipe Hands + Face + LSTM</strong>) que procesa 1,560 puntos clave por fotograma en tiempo real con 91.67% de precisión.
+        </p>
+      </div>
+
+      <div class="mod-card mod-emergencia">
+        <span class="mod-badge" style="background: rgba(244,63,94,0.15); color: var(--crimson);">Módulo 03 · Emergencia y Triaje QR</span>
+        <h3>Resguardo Clínico Portable y Alertas SOS</h3>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">
+          Genera una credencial médica crítica (grupo sanguíneo, alergias, padecimientos crónicos y contactos SOS) exportable en código QR único para pulseras o identificaciones físicas, permitiendo a paramédicos actuar en segundos ante barreras comunicativas.
+        </p>
+      </div>
+
+      <div class="mod-card mod-red">
+        <span class="mod-badge" style="background: rgba(168,85,247,0.15); color: var(--purple);">Módulo 04 · Red de Apoyo</span>
+        <h3>Vinculación Comunitaria y Acompañamiento</h3>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">
+          Directorio institucional de atención accesible y red solidaria de acompañamiento presencial para trámites médicos, legales o administrativos, articulando familias, intérpretes y centros comunitarios.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA / CARRUSEL DE INTERFACES -->
+  <section id="interfaces" class="reveal">
+    <span class="section-tag">Diseño Centrado en el Usuario</span>
+    <h2 class="section-title">Interfaces del Prototipo SICCADEL</h2>
+    <p class="section-lead">
+      Construidas bajo principios de Diseño Universal y alto contraste visual (ISO/IEC 15288) para garantizar legibilidad inmediata tanto para personas Sordas como para personal oyente o cuerpos de auxilio.
+    </p>
+
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="appCarousel">
+        <div class="screen-slide">
+          <div class="phone-frame">
+            <img src="img/01-inicio.png" alt="Pantalla Principal SICCADEL" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback" style="display:none;">
+              <strong style="color:var(--neon-blue);">01. Pantalla Principal</strong>
+              <span>Sube tu captura como:<br><code>img/01-inicio.png</code></span>
+            </div>
+          </div>
+          <h4>Menú Modular Principal</h4>
+          <p style="font-size:0.84rem; color:var(--text-muted);">Acceso directo a Difusión, Comunicación, Emergencia y Red de Apoyo.</p>
+        </div>
+
+        <div class="screen-slide">
+          <div class="phone-frame">
+            <img src="img/02-difusion.png" alt="Módulo de Difusión Cultural" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback" style="display:none;">
+              <strong style="color:var(--emerald);">02. Difusión Cultural</strong>
+              <span>Sube tu captura como:<br><code>img/02-difusion.png</code></span>
+            </div>
+          </div>
+          <h4>Difusión y Cultura Sorda</h4>
+          <p style="font-size:0.84rem; color:var(--text-muted);">Cápsulas educativas sobre historia de la LSM y respeto lingüístico.</p>
+        </div>
+
+        <div class="screen-slide">
+          <div class="phone-frame">
+            <img src="img/03-tarjetas.png" alt="Tarjetas de Comunicación Visual" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback" style="display:none;">
+              <strong style="color:var(--neon-blue);">03. Tarjetas Visuales</strong>
+              <span>Sube tu captura como:<br><code>img/03-tarjetas.png</code></span>
+            </div>
+          </div>
+          <h4>Tarjetas Visuales Offline</h4>
+          <p style="font-size:0.84rem; color:var(--text-muted);">Frases pictográficas categorizadas para trámites, salud y transporte.</p>
+        </div>
+
+        <div class="screen-slide">
+          <div class="phone-frame">
+            <img src="img/04-ia-traductor.png" alt="Traductor Gestual IA LSTM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback" style="display:none;">
+              <strong style="color:var(--neon-blue);">04. IA Gestual Offline</strong>
+              <span>Sube tu captura como:<br><code>img/04-ia-traductor.png</code></span>
+            </div>
+          </div>
+          <h4>Traductor LSM en el Borde</h4>
+          <p style="font-size:0.84rem; color:var(--text-muted);">Detección nodal de manos y rostro con constructor de oraciones.</p>
+        </div>
+
+        <div class="screen-slide">
+          <div class="phone-frame">
+            <img src="img/05-emergencia-qr.png" alt="Módulo de Emergencia y QR Médico" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback" style="display:none;">
+              <strong style="color:var(--crimson);">05. Emergencia QR</strong>
+              <span>Sube tu captura como:<br><code>img/05-emergencia-qr.png</code></span>
+            </div>
+          </div>
+          <h4>Credencial Médica QR</h4>
+          <p style="font-size:0.84rem; color:var(--text-muted);">Perfil clínico de rescate exportable en PNG para accesorios físicos.</p>
+        </div>
+
+        <div class="screen-slide">
+          <div class="phone-frame">
+            <img src="img/06-red-apoyo.png" alt="Módulo Red de Apoyo Comunitario" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback" style="display:none;">
+              <strong style="color:var(--purple);">06. Red de Apoyo</strong>
+              <span>Sube tu captura como:<br><code>img/06-red-apoyo.png</code></span>
+            </div>
+          </div>
+          <h4>Red de Apoyo y Directorio</h4>
+          <p style="font-size:0.84rem; color:var(--text-muted);">Gestión de acompañamiento presencial y directorio institucional.</p>
+        </div>
+      </div>
+
+      <div class="carousel-controls">
+        <button class="c-btn" onclick="document.getElementById('appCarousel').scrollBy({left:-300, behavior:'smooth'})" aria-label="Anterior">←</button>
+        <button class="c-btn" onclick="document.getElementById('appCarousel').scrollBy({left:300, behavior:'smooth'})" aria-label="Siguiente">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALINEACIÓN A LOS ODS Y MARCO JURÍDICO -->
+  <section id="ods" class="reveal">
+    <span class="section-tag">Agenda 2030 y Derechos Humanos</span>
+    <h2 class="section-title">Alineación a los Objetivos de Desarrollo Sostenible (ODS)</h2>
+    <p class="section-lead">
+      SICCADEL materializa compromisos internacionales y nacionales en materia de salud accesible, educación inclusiva, equidad lingüística y justicia institucional (ONU, 2006; LGIPD Art. 14).
+    </p>
+
+    <div class="ods-grid">
+      <div class="ods-card" style="background: var(--ods3);">
+        <div class="ods-num">ODS 3</div>
+        <h3>Salud y Bienestar</h3>
+        <p>Garantiza atención médica prehospitalaria oportuna y segura mediante el perfil clínico QR portable y tarjetas médicas visuales, evitando errores de diagnóstico por barreras comunicativas.</p>
+      </div>
+
+      <div class="ods-card" style="background: var(--ods4);">
+        <div class="ods-num">ODS 4</div>
+        <h3>Educación de Calidad</h3>
+        <p>Promueve entornos educativos inclusivos sensibilizando a docentes y estudiantes oyentes sobre la cultura Sorda y el respeto a la Lengua de Señas Mexicana como patrimonio lingüístico.</p>
+      </div>
+
+      <div class="ods-card" style="background: var(--ods10);">
+        <div class="ods-num">ODS 10</div>
+        <h3>Reducción de las Desigualdades</h3>
+        <p>Combate la exclusión estructural y el audismo dotando a la comunidad Sorda de herramientas digitales gratuitas, accesibles y diseñadas bajo principios de Diseño Universal.</p>
+      </div>
+
+      <div class="ods-card" style="background: var(--ods16);">
+        <div class="ods-num">ODS 16</div>
+        <h3>Paz, Justicia e Instituciones Sólidas</h3>
+        <p>Facilita el ejercicio efectivo del derecho a la información y la autonomía en trámites públicos, hospitales y servicios gubernamentales conforme al Art. 14 de la LGIPD.</p>
+      </div>
+
+      <div class="ods-card" style="background: var(--ods17);">
+        <div class="ods-num">ODS 17</div>
+        <h3>Alianzas para lograr los Objetivos</h3>
+        <p>Articula la cooperación entre desarrolladores de software, líderes Sordos, docentes de LSM, intérpretes e instituciones de asistencia social como el DIF y el CREE.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUENTES DE INFORMACIÓN Y REFERENCIAS -->
+  <section id="fuentes" class="reveal">
+    <span class="section-tag">Respaldo Científico y Normativo</span>
+    <h2 class="section-title">Fuentes de Información y Referencias Bibliográficas</h2>
+    <p class="section-lead">
+      Consulta los marcos legales oficiales, estudios lingüísticos y artículos científicos que sustentan la arquitectura de SICCADEL. Para ver las gráficas completas y anexos metodológicos, visita el <a href="https://rioscruzjosecarlos2024-lang.github.io/siccadel-docs/" target="_blank" style="color:var(--neon-blue);">Repositorio Documental</a>.
+    </p>
+
+    <div class="ref-list">
+      <div class="ref-item">
+        <span><strong>Bauman, H.-D. L. (2004).</strong> Audism: Exploring the metaphysics of oppression. <em>Journal of Deaf Studies and Deaf Education</em>, 9(2), 239–246.</span>
+        <a class="ref-link" href="https://doi.org/10.1093/deafed/enh025" target="_blank">DOI Oficial ↗</a>
+      </div>
+      <div class="ref-item">
+        <span><strong>Burns, T. W., O'Connor, D. J., & Stocklmayer, S. M. (2003).</strong> Science communication: A contemporary definition (Modelo AEIOU). <em>Public Understanding of Science</em>, 12(2), 183–202.</span>
+        <a class="ref-link" href="https://doi.org/10.1177/09636625030122004" target="_blank">DOI Oficial ↗</a>
+      </div>
+      <div class="ref-item">
+        <span><strong>Cámara de Diputados del H. Congreso de la Unión. (2024).</strong> <em>Ley General para la Inclusión de las Personas con Discapacidad</em> (Artículo 14: Reconocimiento de la LSM como lengua nacional). Diario Oficial de la Federación.</span>
+        <a class="ref-link" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPD.pdf" target="_blank">Ver Ley PDF ↗</a>
+      </div>
+      <div class="ref-item">
+        <span><strong>Instituto Nacional de Estadística y Geografía [INEGI]. (2023).</strong> <em>Encuesta Nacional de la Dinámica Demográfica (ENADID) 2023</em>. Datos sobre discapacidad auditiva en México y Tamaulipas.</span>
+        <a class="ref-link" href="https://www.inegi.org.mx/programas/enadid/2023/" target="_blank">Portal INEGI ↗</a>
+      </div>
+      <div class="ref-item">
+        <span><strong>Ladd, P. (2003).</strong> <em>Understanding Deaf Culture: In Search of Deafhood</em>. Multilingual Matters.</span>
+        <a class="ref-link" href="https://www.multilingual-matters.com/" target="_blank">Referencia ↗</a>
+      </div>
+      <div class="ref-item">
+        <span><strong>Mejía-Pérez, K., Córdova-Esparza, D.-M., Terven, J., et al. (2022).</strong> Automatic recognition of Mexican Sign Language using a depth camera and recurrent neural networks. <em>Applied Sciences</em>, 12(11), 5523.</span>
+        <a class="ref-link" href="https://doi.org/10.3390/app12115523" target="_blank">DOI Oficial ↗</a>
+      </div>
+      <div class="ref-item">
+        <span><strong>Núñez-Marcos, A., Perez-de-Viñaspre, O., & Labaka, G. (2023).</strong> A survey on Sign Language machine translation. <em>Expert Systems With Applications</em>, 213, 118993.</span>
+        <a class="ref-link" href="https://doi.org/10.1016/j.eswa.2022.118993" target="_blank">DOI Oficial ↗</a>
+      </div>
+      <div class="ref-item">
+        <span><strong>Organización de las Naciones Unidas [ONU]. (2006).</strong> <em>Convención sobre los Derechos de las Personas con Discapacidad</em> (Artículos 9, 21 y 25).</span>
+        <a class="ref-link" href="https://www.un.org/esa/socdev/enable/documents/tccconvs.pdf" target="_blank">Texto ONU ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer>
-    SICCADEL © 2026 · Desarrollo de Software · CBTis No. 103
+    <div class="footer-grid">
+      <div>
+        <h3 style="color:#fff; margin-bottom:0.6rem;">🤟 SICCADEL</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem;">
+          Sistema Inteligente de Comunicación, Cooperación, Autonomía, Diplomacia Cultural y Emergencia para la Lengua de Señas Mexicana.
+        </p>
+      </div>
+      <div>
+        <h4 style="color:#fff; margin-bottom:0.6rem;">Enlaces del Ecosistema</h4>
+        <ul style="list-style:none; display:grid; gap:0.4rem; font-size:0.9rem;">
+          <li><a href="#historia" style="color:var(--text-muted); text-decoration:none;">Historia de la LSM</a></li>
+          <li><a href="#cultura" style="color:var(--text-muted); text-decoration:none;">Cultura Sorda y Anti-Audismo</a></li>
+          <li><a href="https://rioscruzjosecarlos2024-lang.github.io/siccadel-docs/" target="_blank" style="color:var(--neon-blue); text-decoration:none;">Documentación y Anexos ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:#fff; margin-bottom:0.6rem;">Desarrollo y Contacto</h4>
+        <p style="color:var(--text-muted); font-size:0.9rem;">
+          <strong>Desarrollador:</strong> Rios Cruz Jose Carlos<br />
+          <strong>Correo institucional:</strong> <a href="mailto:rioscruz.josecarlos.2024@cbtis103.edu.mx" style="color:var(--emerald); text-decoration:none;">rioscruz.josecarlos.2024@cbtis103.edu.mx</a><br />
+          <strong>Sede:</strong> Tampico / Cd. Madero, Tamaulipas, México.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SICCADEL · Todos los derechos reservados.</span>
+      <span>Desarrollado por Rios Cruz Jose Carlos</span>
+    </div>
   </footer>
+
+  <script>
+    // Cambio de pestañas en Historia
+    function switchTab(evt, tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    // Animación Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
